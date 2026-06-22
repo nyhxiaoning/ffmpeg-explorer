@@ -17,20 +17,22 @@
   import Graph from "./Graph.svelte";
   import { FFmpeg } from "@ffmpeg/ffmpeg";
   import { fetchFile, toBlobURL } from "@ffmpeg/util";
+  import { t, locale, initLocale } from "./i18n/i18n.js";
+  import LanguageSwitcher from "./LanguageSwitcher.svelte";
 
   const isChrome = navigator.userAgent.match(/chrome|chromium|crios/i);
   const baseURL = `https://unpkg.com/@ffmpeg/core${!isChrome ? "-mt" : ""}@0.12.2/dist/esm`;
   const TIMEOUT = 40000;
   const ffmpeg = new FFmpeg();
   const examples = [
-    { name: "Cross Fade", url: "/examples/xfade.json" },
-    { name: "Crop & Trim", url: "/examples/crop_trim.json" },
-    { name: "Scale & Overlay", url: "/examples/scale_overlay.json" },
-    { name: "Text", url: "/examples/text.json" },
-    { name: "Speed Up", url: "/examples/speedup.json" },
-    { name: "Slow Down Smoothly", url: "/examples/smooth_slow.json" },
-    { name: "Video Grid", url: "/examples/grid.json" },
-    { name: "Mirror", url: "/examples/mirror.json" },
+    { key: "crossFade", url: "/examples/xfade.json" },
+    { key: "cropTrim", url: "/examples/crop_trim.json" },
+    { key: "scaleOverlay", url: "/examples/scale_overlay.json" },
+    { key: "text", url: "/examples/text.json" },
+    { key: "speedUp", url: "/examples/speedup.json" },
+    { key: "slowDownSmoothly", url: "/examples/smooth_slow.json" },
+    { key: "videoGrid", url: "/examples/grid.json" },
+    { key: "mirror", url: "/examples/mirror.json" },
   ];
 
   let videoValue = "/" + $inputs[0].name;
@@ -180,43 +182,37 @@
   onMount(async () => {
     vidPlayerRef.volume = 0.5;
     loadFFmpeg();
+    initLocale();
   });
 </script>
 
 <main>
   <section class="header">
-    <h1>FFmpeg Explorer</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>{t($locale, 'app.title')}</h1>
+      <LanguageSwitcher />
+    </div>
     <div class="help">
       <p>
-        A tool to help you explore <a
-          href="https://www.ffmpeg.org/"
-          target="_blank">FFmpeg</a
-        >
-        filters. To use:
+        {@html t($locale, 'app.description')}
       </p>
       <ol>
-        <li>Add filters from the list on the left.</li>
-        <li>Click on filters in the node editor to modify options.</li>
-        <li>Hit "render" to preview the output in browser.</li>
-        <li>To edit the graph, disable "lock layout."</li>
+        <li>{t($locale, 'app.steps.1')}</li>
+        <li>{t($locale, 'app.steps.2')}</li>
+        <li>{t($locale, 'app.steps.3')}</li>
+        <li>{t($locale, 'app.steps.4')}</li>
       </ol>
       <p>
-        Note: work in progress, many things may be broken! Refresh if it hangs
-        or crashes. May not work on mobile. Post issues/feedback to
-        <a
-          href="https://github.com/antiboredom/ffmpeg-explorer/"
-          target="_blank">GitHub</a
-        >. By
-        <a href="https://lav.io" target="_blank">Sam Lavigne</a>.
+        {@html t($locale, 'app.note')}
       </p>
     </div>
   </section>
   <!-- {message} -->
   <section class="command">
     <div class="section-head">
-      <h3>Output Command</h3>
+      <h3>{t($locale, 'app.outputCommand')}</h3>
       <div>
-        <button on:click={copyCommand}>Copy Command</button>
+        <button on:click={copyCommand}>{t($locale, 'app.copyCommand')}</button>
       </div>
     </div>
 
@@ -234,12 +230,12 @@
 
   <section class="log">
     <div class="section-head">
-      <h3>Error Log</h3>
+      <h3>{t($locale, 'app.errorLog')}</h3>
       <div>
         <button
           on:click={() => {
             log = "";
-          }}>Clear Errors</button
+          }}>{t($locale, 'app.clearErrors')}</button
         >
       </div>
     </div>
@@ -252,8 +248,8 @@
     <div class="vid-holder">
       {#if rendering}
         <div class="rendering-video">
-          <p>Rendering...{(renderProgress * 100).toFixed(2)}%</p>
-          <button on:click={stopRender}>Cancel</button>
+          <p>{t($locale, 'app.rendering')}{(renderProgress * 100).toFixed(2)}%</p>
+          <button on:click={stopRender}>{t($locale, 'app.cancel')}</button>
         </div>
       {/if}
       {#if $outputs[0].name.endsWith("gif") && videoValue && !videoValue.endsWith("mp4")}
@@ -266,19 +262,19 @@
       <button on:click={render} disabled={!ffmpegLoaded || rendering}>
         {#if ffmpegLoaded}
           {#if rendering}
-            Rendering...
+            {t($locale, 'app.rendering')}
           {:else}
-            Render Preview
+            {t($locale, 'app.renderPreview')}
           {/if}
         {:else}
-          Loading ffmpeg
+          {t($locale, 'app.loadingFfmpeg')}
         {/if}
       </button>
     </div>
   </section>
 
   <section class="filters">
-    <h3>Filters (click to add)</h3>
+    <h3>{t($locale, 'app.filters')}</h3>
     <div class="filter-picker">
       <FilterPicker select={"video"} />
     </div>
@@ -288,8 +284,8 @@
     <div class="graph-holder">
       <div class="graph-nav">
         <div>
-          <button on:click={addInput}>Add Sample Input</button>
-          <button on:click={() => fileinput.click()}>Upload File</button>
+          <button on:click={addInput}>{t($locale, 'app.addSampleInput')}</button>
+          <button on:click={() => fileinput.click()}>{t($locale, 'app.uploadFile')}</button>
           <input
             type="file"
             accept="video/*"
@@ -298,16 +294,16 @@
             style="display: none;"
           />
           <label for="auto"
-            ><input id="auto" type="checkbox" bind:checked={$auto} />Lock Layout</label
+            ><input id="auto" type="checkbox" bind:checked={$auto} />{t($locale, 'app.lockLayout')}</label
           >
         </div>
 
         <div class="examples">
-          <label>Examples</label>
+          <label>{t($locale, 'app.examples')}</label>
           <select on:change={(e) => loadExample(e.target.value)}>
             <option value="" />
             {#each examples as example}
-              <option value={example.url}>{example.name}</option>
+              <option value={example.url}>{t($locale, 'examples.' + example.key)}</option>
             {/each}
           </select>
         </div>

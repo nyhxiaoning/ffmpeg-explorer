@@ -1,5 +1,6 @@
 <script>
 	import {copyNode, nodes, selectedFilter} from './stores.js';
+	import { t, locale } from "./i18n/i18n.js";
 
   export let filter = {
     name: "",
@@ -45,7 +46,7 @@
 
   <div class="description">
     {filter.description}
-    <a href={url} target="_blank">Full documentation.</a>
+    <a href={url} target="_blank">{t($locale, 'filter.fullDocumentation')}</a>
   </div>
 
   {#if filter.params && filter.params.length > 0 && show}
@@ -83,7 +84,7 @@
         </div>
       {/each}
       <div class="param-holder">
-        <button on:click={reset}>Reset to Defaults</button>
+        <button on:click={reset}>{t($locale, 'filter.resetToDefaults')}</button>
       </div>
     </div>
   {/if}

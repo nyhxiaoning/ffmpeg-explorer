@@ -2,6 +2,7 @@
   import uFuzzy from "@leeoniya/ufuzzy";
   import FILTERS from "./filters.json";
   import { addNode } from "./stores.js";
+  import { t, locale } from "./i18n/i18n.js";
 
   export let select = "video";
   $: selectedFilters = selectFilters(select);
@@ -49,15 +50,15 @@
 
 <div class="holder">
   <div class="search">
-    <input placeholder="Search Filters" on:keyup={update} bind:value={q} type="text" /><button
+    <input placeholder={t($locale, 'filterPicker.searchFilters')} on:keyup={update} bind:value={q} type="text" /><button
       on:click={() => {
         reset();
         update();
       }}>X</button
     >
     <select on:change={reset} bind:value={select}>
-      <option value="video">Video Filters</option>
-      <option value="audio">Audio Filters</option>
+      <option value="video">{t($locale, 'filterPicker.videoFilters')}</option>
+      <option value="audio">{t($locale, 'filterPicker.audioFilters')}</option>
     </select>
   </div>
   <div class="all-filters">

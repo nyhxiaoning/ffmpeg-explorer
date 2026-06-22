@@ -1,0 +1,45 @@
+{
+  "app": {
+    "title": "FFmpeg Explorer",
+    "description": "A tool to help you explore <a href=\"https://www.ffmpeg.org/\" target=\"_blank\">FFmpeg</a> filters. To use:",
+    "steps": {
+      "1": "Add filters from the list on the left.",
+      "2": "Click on filters in the node editor to modify options.",
+      "3": "Hit \"render\" to preview the output in browser.",
+      "4": "To edit the graph, disable \"lock layout.\""
+    },
+    "note": "Note: work in progress, many things may be broken! Refresh if it hangs or crashes. May not work on mobile. Post issues/feedback to <a href=\"https://github.com/antiboredom/ffmpeg-explorer/\" target=\"_blank\">GitHub</a>. By <a href=\"https://lav.io\" target=\"_blank\">Sam Lavigne</a>.",
+    "outputCommand": "Output Command",
+    "copyCommand": "Copy Command",
+    "errorLog": "Error Log",
+    "clearErrors": "Clear Errors",
+    "rendering": "Rendering...",
+    "cancel": "Cancel",
+    "renderPreview": "Render Preview",
+    "loadingFfmpeg": "Loading ffmpeg",
+    "filters": "Filters (click to add)",
+    "addSampleInput": "Add Sample Input",
+    "uploadFile": "Upload File",
+    "lockLayout": "Lock Layout",
+    "examples": "Examples"
+  },
+  "examples": {
+    "crossFade": "Cross Fade",
+    "cropTrim": "Crop & Trim",
+    "scaleOverlay": "Scale & Overlay",
+    "text": "Text",
+    "speedUp": "Speed Up",
+    "slowDownSmoothly": "Slow Down Smoothly",
+    "videoGrid": "Video Grid",
+    "mirror": "Mirror"
+  },
+  "filterPicker": {
+    "searchFilters": "Search Filters",
+    "videoFilters": "Video Filters",
+    "audioFilters": "Audio Filters"
+  },
+  "filter": {
+    "fullDocumentation": "Full documentation.",
+    "resetToDefaults": "Reset to Defaults"
+  }
+}

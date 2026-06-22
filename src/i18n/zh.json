@@ -1,0 +1,45 @@
+{
+  "app": {
+    "title": "FFmpeg 探索器",
+    "description": "帮助您探索 <a href=\"https://www.ffmpeg.org/\" target=\"_blank\">FFmpeg</a> 滤镜的工具。使用方法：",
+    "steps": {
+      "1": "从左侧列表添加滤镜。",
+      "2": "点击节点编辑器中的滤镜修改选项。",
+      "3": "点击 \"渲染\" 在浏览器中预览输出。",
+      "4": "要编辑图表，请禁用 \"锁定布局\"。"
+    },
+    "note": "注意：开发中，许多功能可能有问题！如果挂起或崩溃请刷新。可能不适用于移动设备。请在 <a href=\"https://github.com/antiboredom/ffmpeg-explorer/\" target=\"_blank\">GitHub</a> 上提交问题/反馈。作者：<a href=\"https://lav.io\" target=\"_blank\">Sam Lavigne</a>。",
+    "outputCommand": "输出命令",
+    "copyCommand": "复制命令",
+    "errorLog": "错误日志",
+    "clearErrors": "清除错误",
+    "rendering": "渲染中...",
+    "cancel": "取消",
+    "renderPreview": "渲染预览",
+    "loadingFfmpeg": "正在加载 ffmpeg",
+    "filters": "滤镜（点击添加）",
+    "addSampleInput": "添加示例输入",
+    "uploadFile": "上传文件",
+    "lockLayout": "锁定布局",
+    "examples": "示例"
+  },
+  "examples": {
+    "crossFade": "交叉淡入淡出",
+    "cropTrim": "裁剪与裁切",
+    "scaleOverlay": "缩放与叠加",
+    "text": "文字",
+    "speedUp": "加速",
+    "slowDownSmoothly": "平滑减速",
+    "videoGrid": "视频网格",
+    "mirror": "镜像"
+  },
+  "filterPicker": {
+    "searchFilters": "搜索滤镜",
+    "videoFilters": "视频滤镜",
+    "audioFilters": "音频滤镜"
+  },
+  "filter": {
+    "fullDocumentation": "完整文档。",
+    "resetToDefaults": "重置为默认值"
+  }
+}
